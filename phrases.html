@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Phrase Cards | Women's Safety Learning Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header>
+
+    <div class="logo">
+      <i class="fa-solid fa-shield-heart"></i>
+      Women's Safety Hub
+    </div>
+
+    <nav>
+     <a href="index.html">Home</a>
+     <a href="selfdefense.html">Self Defense</a>
+     <a href="contacts.html">Emergency Contacts</a>
+     <a href="checklist.html">Checklist</a>
+     <a href="traveltips.html">Travel Tips</a>
+     <a href="phrases.html">Phrase Cards</a> 
+     <a href="about.html">About</a>
+    </nav>
+
+    <button id="themeBtn">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+
+</header>
+
+<section class="features">
+  <h2>Emergency Phrase Cards</h2>
+  <p style="text-align:center;margin-bottom:35px;">
+  Quick phrases to communicate during emergency situations.
+  Click copy to save the message.
+  </p>
+
+    <div class="cards">
+
+        <div class="card">
+          <i class="fa-solid fa-hand"></i>
+          <h3>Help Me!</h3>
+          <p>I need help. Please stay with me.</p>
+
+            <button class="btn" onclick="copyText('I need help. Please stay with me.')">
+             Copy
+            </button>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-phone"></i>
+          <h3>Call Police</h3>
+          <p>Please call the police. I am in danger.</p>
+
+            <button class="btn" onclick="copyText('Please call the police. I am in danger.')">
+             Copy
+            </button>
+        </div>
+
+
+        <div class="card">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <h3>I Am In Danger</h3>
+          <p>I need immediate assistance.</p>
+
+            <button class="btn" onclick="copyText('I am in danger. I need immediate assistance.')">
+             Copy
+            </button>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-location-dot"></i>
+          <h3>My Location</h3>
+          <p>Please come to my current location.</p>
+
+            <button class="btn" onclick="copyText('Please come to my current location.')">
+             Copy
+            </button>
+        </div>
+
+
+        <div class="card">
+          <i class="fa-solid fa-ambulance"></i>
+          <h3>Need Medical Help</h3>
+          <p>Please call an ambulance.</p>
+
+            <button class="btn" onclick="copyText('Please call an ambulance. I need medical help.')">
+             Copy
+            </button>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Stay With Me</h3>
+          <p>Please stay with me until help arrives.</p>
+
+            <button class="btn" onclick="copyText('Please stay with me until help arrives.')">
+             Copy
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="numbers">
+ <h2>Common Emergency Words</h2>
+    <div class="number-box">
+
+        <div>
+         <h3>Help</h3>
+         <p>உதவி வேண்டும்</p>
+        </div>
+
+        <div>
+         <h3>Danger</h3>
+         <p>ஆபத்து</p>
+        </div>
+
+        <div>
+         <h3>Police</h3>
+         <p>காவல்துறை</p>
+        </div>
+
+        <div>
+         <h3>Emergency</h3>
+         <p>அவசரம்</p>
+         </div>
+
+    </div>
+</section>
+
+<footer>
+ <p>© 2026 Women's Safety Learning Hub</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+  function copyText(text){
+  navigator.clipboard.writeText(text);
+  alert("✅ Phrase copied:\n" + text);
+  }
+</script>
+</body>
+</html>

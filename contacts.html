@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Emergency Contacts | Women's Safety Learning Hub</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header>
+
+    <div class="logo">
+     <i class="fa-solid fa-shield-heart"></i>
+     Women's Safety Hub
+    </div>
+
+    <nav>
+     <a href="index.html">Home</a>
+     <a href="selfdefense.html">Self Defense</a>
+     <a href="contacts.html">Emergency Contacts</a>
+     <a href="checklist.html">Checklist</a>
+     <a href="traveltips.html">Travel Tips</a>
+     <a href="phrases.html">Phrase Cards</a>
+     <a href="about.html">About</a>
+    </nav>
+
+    <button id="themeBtn">
+     <i class="fa-solid fa-moon"></i>
+    </button>
+</header>
+<section class="features">
+ <h2>Emergency Contact Organizer</h2>
+ <p style="text-align:center;margin-bottom:30px;">
+ Save trusted contacts for quick access during emergencies.
+ </p>
+    <div class="card" style="max-width:600px;margin:auto;">
+     <input
+     type="text"
+     id="name"
+     placeholder="Enter Contact Name"
+     style="width:100%;padding:12px;margin-bottom:15px;">
+
+     <input
+     type="tel"
+     id="phone"
+     placeholder="Enter Phone Number"
+     style="width:100%;padding:12px;margin-bottom:15px;">
+
+       <button
+          class="btn"
+          style="width:100%;"
+          onclick="addContact()">
+          Add Contact
+       </button>
+   </div>
+    <br>
+    <div id="contactList"></div>
+</section>
+
+<footer>
+ <p>© 2026 Women's Safety Learning Hub</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+if (!contacts) {
+
+contacts = [
+{ name: "🚓 Police", phone: "100" },
+{ name: "🚨 Emergency", phone: "112" },
+{ name: "🚑 Ambulance", phone: "108" },
+{ name: "👩🏻‍🦰 Women Helpline", phone: "181" },
+
+];
+localStorage.setItem("contacts", JSON.stringify(contacts));
+}
+displayContacts();
+function addContact(){
+let name = document.getElementById("name").value.trim();
+let phone = document.getElementById("phone").value.trim();
+if(name==="" || phone===""){
+alert("Please enter both Name and Phone Number.");
+return;
+}
+
+contacts.push({
+name:name,
+phone:phone
+});
+
+localStorage.setItem("contacts",JSON.stringify(contacts));
+document.getElementById("name").value="";
+document.getElementById("phone").value="";
+displayContacts();
+
+}
+
+function displayContacts(){
+let list=document.getElementById("contactList");
+list.innerHTML="";
+if(contacts.length===0){
+list.innerHTML="<p style='text-align:center;'>No contacts added yet.</p>";
+return;
+}
+
+contacts.forEach((contact,index)=>{
+list.innerHTML += `
+<div class="card" style="max-width:600px;margin:20px auto;">
+<h3>${contact.name}</h3>
+<p><i class="fa-solid fa-phone"></i> ${contact.phone}</p>
+<br>
+
+<a href="tel:${contact.phone}" class="btn">
+ 📞Call
+</a>
+
+<button
+ class="btn"
+ style="background:red;margin-left:10px;"
+ onclick="deleteContact(${index})">
+ Delete
+</button>
+
+</div>
+`;
+});
+}
+
+function deleteContact(index){
+if(confirm("Delete this contact?")){
+contacts.splice(index,1);
+localStorage.setItem("contacts",JSON.stringify(contacts));
+displayContacts();
+}
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Defense | Women's Safety Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-heart"></i>
+        Women's Safety Hub
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selfdefense.html">Self Defense</a>
+        <a href="contacts.html">Emergency Contacts</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="traveltips.html">Travel Tips</a>
+        <a href="phrases.html">Phrase Cards</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <button id="themeBtn">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+</header>
+
+<section class="features">
+   <h2>Self Defense Learning</h2>
+   <p style="text-align:center; margin-bottom:25px;">
+   Learn simple self-defense techniques that can help you stay safe during emergencies.
+   </p>
+
+   <div style="text-align:center; margin-bottom:35px;">
+       <input
+       type="text"
+       id="searchInput"
+       placeholder="Search technique..."
+       style="padding:12px;width:320px;max-width:90%;border-radius:8px;border:1px solid #ccc;"
+       onkeyup="searchCards()">
+    </div>
+
+    <div class="cards" id="cards">
+
+        <div class="card">
+         <i class="fa-solid fa-hand-back-fist"></i>
+         <h3>Wrist Release</h3>
+         <p>If someone grabs your wrist, twist your hand towards their thumb and quickly pull away.</p>
+        </div>
+
+        <div class="card">
+         <i class="fa-solid fa-person-running"></i>
+         <h3>Escape & Run</h3>
+         <p>If possible, create distance immediately and run to a crowded, safe place.</p>
+        </div>
+
+        <div class="card">
+         <i class="fa-solid fa-bullhorn"></i>
+         <h3>Shout for Help</h3>
+         <p>Yell loudly: "HELP!" or "CALL THE POLICE!" to attract attention.</p>
+        </div>
+
+       <div class="card">
+         <i class="fa-solid fa-hand-fist"></i>
+         <h3>Elbow Strike</h3>
+         <p>Use your elbow to hit the attacker's chest or face when they are close.</p>
+        </div>
+
+        <div class="card">
+         <i class="fa-solid fa-shoe-prints"></i>
+         <h3>Knee Strike</h3>
+         <p>Strike the attacker's groin with your knee to create time to escape.</p>
+        </div>
+
+        <div class="card">
+         <i class="fa-solid fa-eye"></i>
+         <h3>Stay Alert</h3>
+         <p>Always be aware of your surroundings and avoid distractions while walking.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="numbers">
+   <h2>Watch Self Defense Videos</h2>
+ <div class="cards">
+
+    <div class="card">
+     <h3>Basic Self Defense</h3>
+        <iframe
+          width="100%"
+          height="220"
+          src="C:\Users\ACER-21\Desktop\Women's Safety Hub\Basic Self Defense.mp4"
+          title="Self Defense"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="card">
+     <h3>Women's Safety Tips</h3>
+        <iframe
+          width="100%"
+          height="220"
+          src="C:\Users\ACER-21\Desktop\Women's Safety Hub\Women's Safety Tips.mp4"
+          title="Safety Tips"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+    </div>
+
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 Women's Safety Learning Hub</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+   function searchCards(){
+   let input = document.getElementById("searchInput").value.toLowerCase();
+   let cards = document.querySelectorAll("#cards .card");
+   cards.forEach(card=>{
+   let text = card.innerText.toLowerCase();
+   if(text.includes(input)){
+card.style.display="block";
+}
+   else{
+   card.style.display="none";
+   }
+   });
+   }
+</script>
+</body>
+</html>

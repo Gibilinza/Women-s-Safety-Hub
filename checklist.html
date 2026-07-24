@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Safety Checklist | Women's Safety Learning Hub</title>
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+<header>
+
+    <div class="logo">
+     <i class="fa-solid fa-shield-heart"></i>
+     Women's Safety Hub
+    </div>
+
+    <nav>
+     <a href="index.html">Home</a>
+     <a href="selfdefense.html">Self Defense</a>
+     <a href="contacts.html">Emergency Contacts</a>
+     <a href="checklist.html">Checklist</a>
+     <a href="traveltips.html">Travel Tips</a>
+     <a href="phrases.html">Phrase Cards</a>
+     <a href="about.html">About</a>
+    </nav>
+
+    <button id="themeBtn">
+     <i class="fa-solid fa-moon"></i>
+    </button>
+</header>
+
+<section class="features">
+ <h2>Personal Safety Checklist</h2>
+ <p style="text-align:center;margin-bottom:25px;">
+ Complete these safety steps before leaving home.
+ </p>
+    <div class="card" style="max-width:700px;margin:auto;text-align:left;">
+      <label><input type="checkbox" class="check"> 📱 Phone is fully charged</label><br><br>
+      <label><input type="checkbox" class="check"> 📞 Emergency contacts are saved</label><br><br>
+      <label><input type="checkbox" class="check"> 📍 Live location shared with family</label><br><br>
+      <label><input type="checkbox" class="check"> 🪪 Carry ID card</label><br><br>
+      <label><input type="checkbox" class="check"> 💰 Carry emergency cash</label><br><br>
+      <label><input type="checkbox" class="check"> 🔋 Carry a power bank</label><br><br>
+      <label><input type="checkbox" class="check"> 🛡️ Carry pepper spray / safety alarm</label><br><br>
+      <label><input type="checkbox" class="check"> 🚖 Verify cab or vehicle details</label><br><br>
+      <label><input type="checkbox" class="check"> 👨‍👩‍👧 Share destination details</label><br><br>
+      <label><input type="checkbox" class="check"> 🚨 Remember emergency helpline numbers</label><br><br>
+     <h3>Progress</h3>
+        <progress
+          id="progressBar"
+          value="0"
+          max="10"
+          style="width:100%;height:25px;">
+        </progress>
+
+        <p id="progressText" style="margin-top:15px;">
+         0 / 10 Completed
+        </p>
+
+        <button
+          class="btn"
+          style="margin-top:20px;"
+          onclick="resetChecklist()">
+          Reset Checklist
+        </button>
+    </div>
+</section>
+
+<footer>
+ <p>© 2026 Women's Safety Learning Hub</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+const checks = document.querySelectorAll(".check");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+checks.forEach((check,index)=>{
+check.checked = localStorage.getItem("check"+index)==="true";
+check.addEventListener("change",()=>{
+localStorage.setItem("check"+index,check.checked);
+updateProgress();
+});
+
+});
+
+function updateProgress(){
+let completed = 0;
+checks.forEach(check=>{
+if(check.checked){
+completed++;
+}
+
+});
+
+progressBar.value = completed;
+progressText.innerHTML = completed + " / 10 Completed";
+}
+
+function resetChecklist(){
+checks.forEach((check,index)=>{
+check.checked = false;
+localStorage.removeItem("check"+index);
+
+});
+
+updateProgress();
+
+}
+
+updateProgress();
+
+</script>
+</body>
+</html>
